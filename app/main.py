@@ -25,7 +25,7 @@ def read_root():
 
 @app.post("/ingest")
 async def ingest_pdf(file: UploadFile = File(...)):
-    if not file.filename.endswith(".pdf"):
+    if not file.filename.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Only PDF files are allowed")
 
     os.makedirs("./data", exist_ok=True)

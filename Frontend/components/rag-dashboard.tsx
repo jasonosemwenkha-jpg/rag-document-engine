@@ -35,7 +35,7 @@ export function RagDashboard() {
       formData.append('file', f)
 
       try {
-        const res = await fetch('http://127.0.0.1:8000/ingest', {
+        const res = await fetch('http://192.168.50.16:8000/ingest', {
           method: 'POST',
           body: formData,
         })
@@ -96,7 +96,7 @@ export function RagDashboard() {
     setIsLoading(true)
 
     try {
-      const res = await fetch(`http://127.0.0.1:8000/query?question=${encodeURIComponent(text)}`, {
+      const res = await fetch(`http://192.168.50.16:8000/query?question=${encodeURIComponent(text)}`, {
         method: 'POST',
       })
 
